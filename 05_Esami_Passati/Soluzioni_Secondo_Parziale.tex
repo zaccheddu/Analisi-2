@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+
+\definecolor{primary}{RGB}{24, 68, 128}
+\definecolor{boxbg}{RGB}{243, 247, 252}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{gray}{Analisi Matematica 2 --- Seconda Prova Parziale}}
+\rhead{\small\textcolor{gray}{Soluzioni}}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtcolorbox{risposta}{
+    colback=boxbg,
+    colframe=primary,
+    boxrule=0.5pt,
+    arc=2pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\curl}{curl}
+
+\title{\vspace{-1cm}\textbf{\Large Seconda Prova Parziale di Analisi Matematica 2}\\[0.2em]
+\large Soluzioni Svolte Passo-Passo}
+\author{Università degli Studi di Cagliari --- Prof.ssa Fatma Gamze Düzgün}
+\date{}
+
+\begin{document}
+\maketitle
+
+% --------------------------------------------------------------------
+\section*{Esercizio 1 (i) \hfill \normalfont\small (5 punti)}
+\textbf{Testo.} Calcolare il volume del solido nel primo ottante sopra il cono $z = \sqrt{x^2 + y^2}$ e all'interno della sfera $x^2 + y^2 + z^2 = 8$.
+
+\paragraph{Svolgimento.}
+Nel primo ottante ($x,y,z \ge 0$), l'intersezione tra cono e sfera è:
+\[
+x^2 + y^2 + (x^2 + y^2) = 8 \implies x^2 + y^2 = 4 \qquad (\text{raggio } r = 2).
+\]
+Passando in \textbf{coordinate cilindriche} ($\dd x\dd y\dd z = r\dd z\dd r\dd\theta$), si ha $\theta \in \left[0, \frac{\pi}{2}\right]$, $r \in [0, 2]$, $z \in \left[r, \sqrt{8-r^2}\right]$:
+\[
+V = \int_0^{\pi/2} \int_0^2 \int_r^{\sqrt{8 - r^2}} r\dd z\dd r\dd\theta = \int_0^{\pi/2} \int_0^2 r\left(\sqrt{8 - r^2} - r\right)\dd r\dd\theta.
+\]
+Ponendo $u = 8 - r^2$ ($\implies r\dd r = -\frac{1}{2}\dd u$) nel primo termine:
+\[
+\int_0^2 r\sqrt{8 - r^2}\dd r = \left[-\frac{1}{3}(8 - r^2)^{3/2}\right]_0^2 = \frac{16\sqrt{2} - 8}{3}, \qquad
+\int_0^2 r^2\dd r = \frac{8}{3}.
+\]
+Sottraendo e integrando in $\theta$:
+\[
+V = \int_0^{\pi/2} \frac{16}{3}(\sqrt{2} - 1)\dd\theta = \frac{\pi}{2}\cdot \frac{16}{3}(\sqrt{2} - 1) = \frac{8\pi}{3}(\sqrt{2} - 1).
+\]
+\emph{Verifica in coordinate sferiche}: $\theta \in \left[0, \frac{\pi}{2}\right]$, $\phi \in \left[0, \frac{\pi}{4}\right]$ (dal cono $\cos\phi=\sin\phi$), $\rho \in [0, 2\sqrt{2}]$:
+\[
+V = \int_0^{\pi/2}\dd\theta \int_0^{\pi/4}\sin\phi\dd\phi \int_0^{2\sqrt{2}}\rho^2\dd\rho = \frac{\pi}{2}\left(1 - \frac{\sqrt{2}}{2}\right)\frac{16\sqrt{2}}{3} = \frac{8\pi}{3}(\sqrt{2} - 1).
+\]
+
+\begin{risposta}
+\textbf{Risposta:} $V = \dfrac{8\pi}{3}(\sqrt{2} - 1)$.
+\end{risposta}
+
+% --------------------------------------------------------------------
+\section*{Esercizio 1 (ii) \hfill \normalfont\small (5 punti)}
+\textbf{Testo.} Calcolare l'integrale curvilineo
+\[
+\int_\gamma (x^2 + y^2)\dd x + (x^2 - y^2)\dd y, \qquad \gamma:\ x = \cos t,\ y = \sin t,\quad 0 \le t \le \frac{\pi}{2}.
+\]
+
+\paragraph{Svolgimento.}
+Abbiamo $\dd x = -\sin t\dd t$ e $\dd y = \cos t\dd t$. Sostituendo:
+\begin{align*}
+\int_\gamma (x^2 + y^2)\dd x + (x^2 - y^2)\dd y
+&= \int_0^{\pi/2} \Big[(\cos^2 t + \sin^2 t)(-\sin t) + (\cos^2 t - \sin^2 t)\cos t\Big]\dd t \\
+&= \int_0^{\pi/2} \Big[-\sin t + (1 - 2\sin^2 t)\cos t\Big]\dd t \\
+&= \int_0^{\pi/2} (-\sin t + \cos t)\dd t - 2\int_0^{\pi/2} \sin^2 t\cos t\dd t \\
+&= \left[\cos t + \sin t - \frac{2}{3}\sin^3 t\right]_0^{\pi/2} = \left(0 + 1 - \frac{2}{3}\right) - (1 + 0 - 0) = -\frac{2}{3}.
+\end{align*}
+
+\begin{risposta}
+\textbf{Risposta:} $-\dfrac{2}{3}$.
+\end{risposta}
+
+% --------------------------------------------------------------------
+\section*{Esercizio 2 \hfill \normalfont\small (10 punti)}
+\textbf{Testo.} Sia $\omega = (2x + 3y)\dd x + (3x - 2y)\dd y$. a) Dire se $\omega$ è esatta nel suo dominio; b) determinare una funzione potenziale per $\omega$; c) calcolare $\int_\gamma \omega$ dove $\gamma$ ha punto iniziale $A = (-4, 6)$ e punto finale $B = (1, -2)$.
+
+\paragraph{Svolgimento.}
+Poniamo $F_1(x,y) = 2x + 3y$ e $F_2(x,y) = 3x - 2y$.
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Esattezza}: il dominio è $\R^2$ (semplicemente connesso) e $F_1, F_2 \in C^1(\R^2)$. Poiché
+    \[
+    \frac{\partial F_1}{\partial y} = 3 = \frac{\partial F_2}{\partial x},
+    \]
+    $\omega$ è chiusa su un dominio semplicemente connesso, quindi \textbf{è esatta}.
+    \item \textbf{Potenziale}: integriamo $F_1$ rispetto a $x$:
+    \[
+    U(x,y) = \int (2x + 3y)\dd x + \phi(y) = x^2 + 3xy + \phi(y).
+    \]
+    Imponendo $U_y = F_2$: $3x + \phi'(y) = 3x - 2y \implies \phi'(y) = -2y \implies \phi(y) = -y^2 + c$.
+    Dunque $U(x,y) = x^2 + 3xy - y^2 + c$ (scegliendo $c=0$: $U(x,y) = x^2 + 3xy - y^2$).
+    \item \textbf{Integrale curvilineo}:
+    \[
+    \int_\gamma \omega = U(B) - U(A) = U(1, -2) - U(-4, 6) = (1 - 6 - 4) - (16 - 72 - 36) = (-9) - (-92) = 83.
+    \]
+\end{enumerate}
+
+\begin{risposta}
+\textbf{Risposta:} a) Sì, è esatta; b) $U(x,y) = x^2 + 3xy - y^2 + c$; c) $83$.
+\end{risposta}
+
+% --------------------------------------------------------------------
+\section*{Esercizio 3 (i) \hfill \normalfont\small (5 punti)}
+\textbf{Testo.} Utilizzando il Teorema di Green, calcolare
+\[
+\oint_C \big(\sin(\tan x) - y^2\big)\dd x + \big(5x + e^{\cos y}\big)\dd y,
+\]
+dove $C$ è il bordo del triangolo con vertici $(0,0), (0,-6), (3,0)$ e orientazione positiva.
+
+\paragraph{Svolgimento.}
+Con $P(x,y) = \sin(\tan x) - y^2$ e $Q(x,y) = 5x + e^{\cos y}$ abbiamo $P_y = -2y$ e $Q_x = 5$.
+Il triangolo $D$ è delimitato inferiormente dalla retta per $(0,-6)$ e $(3,0)$, ossia $y = 2x - 6$, quindi $D = \{0 \le x \le 3,\ 2x - 6 \le y \le 0\}$. Per il Teorema di Green:
+\begin{align*}
+\oint_C P\dd x + Q\dd y
+&= \iint_D (Q_x - P_y)\dd x\dd y = \int_0^3 \int_{2x-6}^0 (5 + 2y)\dd y\dd x \\
+&= \int_0^3 \Big[5y + y^2\Big]_{2x-6}^0 \dd x = \int_0^3 \Big(-5(2x - 6) - (2x - 6)^2\Big)\dd x \\
+&= \int_0^3 \big(30 - 10x - 4x^2 + 24x - 36\big)\dd x = \int_0^3 (-4x^2 + 14x - 6)\dd x \\
+&= \left[-\frac{4}{3}x^3 + 7x^2 - 6x\right]_0^3 = -36 + 63 - 18 = 9.
+\end{align*}
+
+\begin{risposta}
+\textbf{Risposta:} $9$.
+\end{risposta}
+
+% --------------------------------------------------------------------
+\section*{Esercizio 3 (ii) \hfill \normalfont\small (5 punti)}
+\textbf{Testo.} Utilizza il Teorema di Stokes per valutare $\iint_S \curl\mathbf{F} \cdot \dd\mathbf{S}$, dove $\mathbf{F} = y\mathbf{i} - x\mathbf{j} + yx^3\mathbf{k}$ e $S$ è la porzione della sfera di raggio $4$, centrata sull'origine, con $z \ge 0$ e orientamento verso l'alto.
+
+\paragraph{Svolgimento.}
+Per il Teorema di Stokes, $\iint_S \curl\mathbf{F} \cdot \dd\mathbf{S} = \oint_C \mathbf{F} \cdot \dd\mathbf{r}$, dove il bordo $C = \partial S$ è la circonferenza $x^2 + y^2 = 16$ nel piano $z = 0$, orientata in senso antiorario (regola della mano destra rispetto alla normale verso l'alto):
+\[
+\mathbf{r}(t) = (4\cos t,\, 4\sin t,\, 0), \qquad \mathbf{r}'(t) = (-4\sin t,\, 4\cos t,\, 0), \qquad t \in [0, 2\pi].
+\]
+Valutando $\mathbf{F}(\mathbf{r}(t)) = (4\sin t,\, -4\cos t,\, 256\sin t\cos^3 t)$:
+\[
+\mathbf{F}(\mathbf{r}(t)) \cdot \mathbf{r}'(t) = -16\sin^2 t - 16\cos^2 t + 0 = -16.
+\]
+Pertanto:
+\[
+\oint_C \mathbf{F} \cdot \dd\mathbf{r} = \int_0^{2\pi} (-16)\dd t = -32\pi.
+\]
+
+\begin{risposta}
+\textbf{Risposta:} $-32\pi$.
+\end{risposta}
+
+\end{document}

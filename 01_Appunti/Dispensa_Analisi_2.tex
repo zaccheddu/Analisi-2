@@ -1,0 +1,364 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+
+\definecolor{primary}{RGB}{24, 68, 128}
+\definecolor{accent}{RGB}{180, 48, 48}
+\definecolor{boxbg}{RGB}{243, 247, 252}
+\definecolor{warnbg}{RGB}{254, 246, 244}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=primary
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{gray}{Analisi Matematica 2 --- Università degli Studi di Cagliari}}
+\rhead{\small\textcolor{gray}{Dispensa del Corso}}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtcolorbox{teorema}[1][]{
+    colback=boxbg,
+    colframe=primary,
+    fonttitle=\bfseries,
+    title={#1},
+    boxrule=0.6pt,
+    arc=2pt,
+    breakable
+}
+
+\newtcolorbox{attenzione}[1][Attenzione d'esame]{
+    colback=warnbg,
+    colframe=accent,
+    fonttitle=\bfseries,
+    title={#1},
+    boxrule=0.6pt,
+    arc=2pt,
+    breakable
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\Vol}{Vol}
+
+\title{\vspace{-1cm}\textbf{\LARGE Analisi Matematica 2}\\[0.3em]
+\large Materiale Didattico Completo sul Programma del Corso}
+\author{Università degli Studi di Cagliari --- Docente: Prof.ssa Fatma Gamze Düzgün}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\vspace{0.5cm}
+
+% ====================================================================
+\section{Serie numeriche e di funzioni (10 ore)}
+% ====================================================================
+
+\subsection{Serie numeriche}
+Data una successione $\{a_n\}_{n\ge 0}$, si definisce \textbf{serie numerica} $\sum_{n=0}^{\infty} a_n$ il limite della successione delle somme parziali $S_N = \sum_{n=0}^{N} a_n$:
+\begin{itemize}[noitemsep]
+    \item \textbf{Convergente} se $\lim_{N\to\infty} S_N = S \in \R$ ($S$ è la somma della serie);
+    \item \textbf{Divergente} se $\lim_{N\to\infty} S_N = \pm\infty$;
+    \item \textbf{Indeterminata} se il limite di $S_N$ non esiste.
+\end{itemize}
+
+\begin{teorema}[Criterio di Cauchy e Condizione Necessaria]
+\begin{enumerate}[noitemsep]
+    \item \textbf{Criterio di Cauchy}: $\sum a_n$ converge $\iff \forall \varepsilon > 0\ \exists \bar{n} \in \N$ tale che $\left|\sum_{k=n+1}^{n+p} a_k\right| < \varepsilon$ per ogni $n > \bar{n}$ e $p \ge 1$.
+    \item \textbf{Condizione necessaria}: se $\sum_{n=0}^\infty a_n$ converge, allora $\lim_{n\to\infty} a_n = 0$.
+\end{enumerate}
+Di conseguenza, se $\lim_{n\to\infty} a_n \neq 0$ (o non esiste), la serie \textbf{non converge}; se inoltre $a_n \ge 0$, essa \textbf{diverge a $+\infty$}.
+\end{teorema}
+
+\paragraph{Serie notevoli.}
+\begin{itemize}[noitemsep]
+    \item \textbf{Serie geometrica}: $\sum_{n=0}^\infty q^n$ converge a $\frac{1}{1-q}$ se $|q|<1$, diverge a $+\infty$ se $q\ge 1$, è indeterminata se $q\le -1$.
+    \item \textbf{Serie armonica generalizzata (p-serie)}: $\sum_{n=1}^\infty \frac{1}{n^p}$ converge $\iff p > 1$, diverge a $+\infty$ se $p \le 1$.
+\end{itemize}
+
+\subsection{Serie a termini positivi ($a_n \ge 0$)}
+Una serie a termini non negativi o converge o diverge a $+\infty$.
+\begin{enumerate}[noitemsep]
+    \item \textbf{Confronto}: se $0 \le a_n \le b_n$ definitivamente, allora $\sum b_n < \infty \implies \sum a_n < \infty$, e $\sum a_n = \infty \implies \sum b_n = \infty$.
+    \item \textbf{Confronto asintotico}: se $a_n, b_n > 0$ e $\lim_{n\to\infty} \frac{a_n}{b_n} = \ell \in (0, +\infty)$, le due serie hanno lo stesso carattere.
+    \item \textbf{Criterio del rapporto}: se $a_n > 0$ e $\lim_{n\to\infty} \frac{a_{n+1}}{a_n} = L$, la serie converge se $L<1$, diverge se $L>1$ (caso $L=1$: inconcludente).
+    \item \textbf{Criterio della radice}: se $a_n \ge 0$ e $\lim_{n\to\infty} \sqrt[n]{a_n} = L$, la serie converge se $L<1$, diverge se $L>1$ (caso $L=1$: inconcludente).
+    \item \textbf{Criterio di condensazione di Cauchy}: se $a_n \ge 0$ è decrescente, $\sum_{n=1}^\infty a_n$ ha lo stesso carattere di $\sum_{k=0}^\infty 2^k a_{2^k}$.
+\end{enumerate}
+
+\subsection{Serie a termini di segno variabile}
+\begin{itemize}[noitemsep]
+    \item \textbf{Convergenza assoluta}: se $\sum |a_n|$ converge, allora $\sum a_n$ converge (il viceversa non vale).
+    \item \textbf{Criterio di Leibniz}: data $\sum (-1)^n u_n$, se $u_n \ge 0$, $\{u_n\}$ è definitivamente decrescente e $\lim_{n\to\infty} u_n = 0$, allora la serie \textbf{converge}.
+\end{itemize}
+
+\subsection{Successioni e serie di funzioni}
+Sia $f_n : I \to \R$:
+\begin{itemize}[noitemsep]
+    \item \textbf{Convergenza puntuale}: $\forall x \in I,\ \lim_{n\to\infty} f_n(x) = f(x)$.
+    \item \textbf{Convergenza uniforme}: $\lim_{n\to\infty} \sup_{x\in I} |f_n(x) - f(x)| = 0$.
+    \item \textbf{Convergenza totale (Weierstrass)}: $\sum f_n(x)$ converge totalmente su $I$ se esistono $M_n \ge 0$ tali che $|f_n(x)| \le M_n\ \forall x\in I$ e $\sum M_n < \infty$. Vale: \emph{totale $\implies$ uniforme e assoluta $\implies$ puntuale}.
+\end{itemize}
+\paragraph{Teoremi di passaggio al limite.} Se $f_n \to f$ \textbf{uniformemente} su $[a,b]$:
+\begin{enumerate}[noitemsep]
+    \item Se $f_n \in C([a,b])$, allora $f \in C([a,b])$.
+    \item $\lim_{n\to\infty} \int_a^b f_n(x)\dd x = \int_a^b f(x)\dd x$.
+    \item Se $f_n \in C^1([a,b])$, $f_n(x_0)$ converge in almeno un punto $x_0$ e $f_n' \to g$ uniformemente, allora $f_n \to f$ uniformemente, $f \in C^1$ e $f' = g$.
+\end{enumerate}
+
+\subsection{Serie di potenze e serie di Taylor}
+Una \textbf{serie di potenze} centrata in $x_0$ ha la forma $\sum_{n=0}^\infty a_n (x - x_0)^n$.
+\begin{teorema}[Raggio e insieme di convergenza]
+Sia $L = \lim_{n\to\infty} \left|\frac{a_{n+1}}{a_n}\right|$ oppure $L = \limsup_{n\to\infty} \sqrt[n]{|a_n|}$. Il \textbf{raggio di convergenza} è $R = \frac{1}{L}$ (con $R=+\infty$ se $L=0$ e $R=0$ se $L=+\infty$).
+\begin{itemize}[noitemsep]
+    \item La serie converge assolutamente per $|x-x_0| < R$, ossia in $(x_0 - R, x_0 + R)$, e totalmente su ogni compatto $[a,b] \subset (x_0-R, x_0+R)$.
+    \item Non converge per $|x - x_0| > R$.
+    \item Negli \textbf{estremi} $x = x_0 - R$ e $x = x_0 + R$ occorre studiare separatamente le due serie numeriche risultanti.
+\end{itemize}
+\end{teorema}
+
+Una funzione $f \in C^\infty(I)$ è \textbf{analitica} in $x_0$ se in un intorno di $x_0$ coincide con la sua \textbf{serie di Taylor}:
+\[
+f(x) = \sum_{n=0}^\infty \frac{f^{(n)}(x_0)}{n!}(x - x_0)^n.
+\]
+Sviluppi principali in $x_0 = 0$:
+\[
+e^x = \sum_{n=0}^\infty \frac{x^n}{n!},\qquad \sin x = \sum_{n=0}^\infty \frac{(-1)^n x^{2n+1}}{(2n+1)!},\qquad \cos x = \sum_{n=0}^\infty \frac{(-1)^n x^{2n}}{(2n)!},\qquad \frac{1}{1-x} = \sum_{n=0}^\infty x^n\ (|x|<1).
+\]
+
+% ====================================================================
+\section{Funzioni di più variabili (10 ore)}
+% ====================================================================
+
+\subsection{Topologia di $\R^2$ e $\R^3$}
+Detto $B_r(x_0) = \{x \in \R^n : \|x - x_0\| < r\}$ l'intorno sferico di centro $x_0$ e raggio $r > 0$, dato $A \subseteq \R^n$:
+\begin{itemize}[noitemsep]
+    \item \textbf{Punto interno}: $\exists r > 0$ tale che $B_r(x_0) \subseteq A$.
+    \item \textbf{Punto esterno}: $\exists r > 0$ tale che $B_r(x_0) \subseteq A^c$.
+    \item \textbf{Punto di frontiera} ($\partial A$): ogni $B_r(x_0)$ interseca sia $A$ sia $A^c$.
+    \item \textbf{Punto di accumulazione}: ogni $B_r(x_0)$ contiene punti di $A \setminus \{x_0\}$.
+\end{itemize}
+Un insieme $A \subseteq \R^n$ si dice: \textbf{aperto} se tutti i suoi punti sono interni; \textbf{chiuso} se $A^c$ è aperto ($\partial A \subseteq A$); \textbf{limitato} se è contenuto in una palla $B_M(0)$; \textbf{compatto} se è chiuso e limitato (Heine-Borel); \textbf{connesso (per archi)} se due suoi punti qualsiasi sono collegabili da una curva continua in $A$; \textbf{convesso} se contiene il segmento tra due suoi punti qualsiasi.
+
+\subsection{Coordinate polari, dominio, grafico e insiemi di livello}
+In $\R^2$, le \textbf{coordinate polari} sono $x = \rho\cos\theta,\ y = \rho\sin\theta$ ($\rho = \sqrt{x^2+y^2} \ge 0,\ \theta \in [0, 2\pi)$).
+Per $f : D \subseteq \R^2 \to \R$: il \textbf{grafico} è $G_f = \{(x,y,f(x,y)) : (x,y)\in D\} \subset \R^3$; gli \textbf{insiemi di livello} sono $L_c = \{(x,y) \in D : f(x,y) = c\}$.
+
+\subsection{Limiti, continuità e teoremi globali}
+$\lim_{(x,y)\to(x_0,y_0)} f(x,y) = \ell$ se $\forall \varepsilon > 0\ \exists \delta > 0$ tale che $0 < \|(x,y)-(x_0,y_0)\| < \delta \implies |f(x,y)-\ell|<\varepsilon$.
+La funzione è \textbf{continua} in $(x_0,y_0) \in D$ se $\lim_{(x,y)\to(x_0,y_0)} f(x,y) = f(x_0,y_0)$.
+
+\begin{attenzione}[Strategia per i limiti in $(0,0)$]
+\begin{itemize}[noitemsep]
+    \item \textbf{Dimostrare che il limite NON esiste}: calcola il limite lungo le rette $y = mx$ e, se necessario, lungo le parabole $y = mx^2$ (o $x = my^2$). Se il valore dipende da $m$, il limite \textbf{non esiste}.
+    \item \textbf{Dimostrare che il limite ESISTE}: passa a coordinate polari e trova una maggiorazione \textbf{indipendente da $\theta$}: $|f(\rho\cos\theta,\rho\sin\theta) - \ell| \le g(\rho) \to 0$ per $\rho \to 0^+$.
+\end{itemize}
+\end{attenzione}
+
+\begin{teorema}[Weierstrass e Valori Intermedi]
+\begin{itemize}[noitemsep]
+    \item \textbf{Weierstrass}: se $K \subset \R^n$ è \textbf{compatto} e $f : K \to \R$ è continua, allora $f$ ammette massimo e minimo globali su $K$.
+    \item \textbf{Valori intermedi}: se $A \subseteq \R^n$ è \textbf{connesso} e $f : A \to \R$ è continua, allora $f(A)$ è un intervallo.
+\end{itemize}
+\end{teorema}
+
+Per una \textbf{funzione vettoriale} $\mathbf{f} = (f_1, \dots, f_m) : D \subseteq \R^n \to \R^m$, limiti e continuità valgono \emph{componente per componente}.
+
+% ====================================================================
+\section{Calcolo differenziale in più variabili (15 ore)}
+% ====================================================================
+
+\subsection{Derivate parziali, direzionali e gradiente}
+In $P_0 = (x_0, y_0)$:
+\[
+f_x(x_0, y_0) = \lim_{h\to 0} \frac{f(x_0+h, y_0) - f(x_0, y_0)}{h}, \qquad
+f_y(x_0, y_0) = \lim_{h\to 0} \frac{f(x_0, y_0+h) - f(x_0, y_0)}{h}.
+\]
+Il \textbf{gradiente} è $\nabla f(P_0) = (f_x(P_0), f_y(P_0))$. Dato un versore $\mathbf{v} = (v_1, v_2)$ ($\|\mathbf{v}\|=1$), la \textbf{derivata direzionale} è:
+\[
+D_{\mathbf{v}} f(x_0, y_0) = \lim_{h\to 0} \frac{f(x_0 + h v_1, y_0 + h v_2) - f(x_0, y_0)}{h}.
+\]
+
+\subsection{Differenziabilità e piano tangente}
+$f$ è \textbf{differenziabile} in $(x_0, y_0)$ se esistono $f_x(x_0,y_0), f_y(x_0,y_0)$ e
+\[
+\lim_{(h,k)\to(0,0)} \frac{f(x_0+h, y_0+k) - f(x_0,y_0) - f_x(x_0,y_0)h - f_y(x_0,y_0)k}{\sqrt{h^2+k^2}} = 0.
+\]
+\begin{teorema}[Implicazioni fondamentali]
+\begin{enumerate}[noitemsep]
+    \item $f \in C^1$ in un intorno di $P_0 \implies f$ è differenziabile in $P_0$ (Teorema del differenziale totale).
+    \item $f$ differenziabile in $P_0 \implies f$ è \textbf{continua} in $P_0$ ed esistono tutte le derivate direzionali con $D_{\mathbf{v}} f(P_0) = \nabla f(P_0) \cdot \mathbf{v}$.
+    \item Contronominale chiave: se $f$ \textbf{non è continua} in $P_0$, allora \textbf{non è differenziabile} in $P_0$.
+\end{enumerate}
+\end{teorema}
+
+Se $f$ è differenziabile in $P_0 = (x_0, y_0)$, l'equazione del \textbf{piano tangente} al grafico $z = f(x,y)$ è:
+\[
+z = f(x_0, y_0) + f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0).
+\]
+
+\subsection{Matrice Hessiana, Taylor e ottimizzazione libera}
+Se $f \in C^2$, per il \textbf{Teorema di Schwarz} $f_{xy} = f_{yx}$, e la \textbf{matrice Hessiana} è simmetrica:
+\[
+H_f(x,y) = \begin{pmatrix} f_{xx}(x,y) & f_{xy}(x,y) \\ f_{yx}(x,y) & f_{yy}(x,y) \end{pmatrix}.
+\]
+\textbf{Formula di Taylor al $2^\circ$ ordine} con $\mathbf{h} = (x-x_0, y-y_0)$:
+\[
+f(P_0 + \mathbf{h}) = f(P_0) + \nabla f(P_0)\cdot \mathbf{h} + \frac{1}{2}\mathbf{h}^T H_f(P_0)\mathbf{h} + o(\|\mathbf{h}\|^2).
+\]
+\paragraph{Classificazione dei punti critici ($\nabla f(P_0) = \mathbf{0}$).} Detto $D = \det H_f(P_0) = f_{xx}f_{yy} - f_{xy}^2$:
+\begin{itemize}[noitemsep]
+    \item $D > 0$ e $f_{xx}(P_0) > 0 \implies$ \textbf{minimo relativo};
+    \item $D > 0$ e $f_{xx}(P_0) < 0 \implies$ \textbf{massimo relativo};
+    \item $D < 0 \implies$ \textbf{punto di sella};
+    \item $D = 0 \implies$ test inconcludente (analisi diretta del segno di $f(x,y) - f(P_0)$).
+\end{itemize}
+
+\subsection{Ottimizzazione vincolata: Moltiplicatori di Lagrange}
+Per cercare gli estremi di $f(x,y)$ sul vincolo $g(x,y) = 0$ (con $f,g \in C^1$ e $\nabla g \neq \mathbf{0}$ sul vincolo), si risolve il sistema:
+\[
+\begin{cases}
+\nabla f(x,y) = \lambda \nabla g(x,y) \\
+g(x,y) = 0
+\end{cases}
+\iff
+\begin{cases}
+f_x(x,y) = \lambda g_x(x,y) \\
+f_y(x,y) = \lambda g_y(x,y) \\
+g(x,y) = 0.
+\end{cases}
+\]
+Se il vincolo è \textbf{compatto} (es.\ un'ellisse), per Weierstrass basta valutare $f$ in tutti i punti trovati per determinare massimo e minimo globali sul vincolo.
+
+\subsection{Funzioni vettoriali: Matrice Jacobiana}
+Per $\mathbf{f} = (f_1,\dots,f_m) : A \subseteq \R^n \to \R^m$, la \textbf{matrice Jacobiana} è $(J_{\mathbf{f}}(\mathbf{x}))_{ij} = \frac{\partial f_i}{\partial x_j}(\mathbf{x})$, e per la composizione vale $J_{\mathbf{g}\circ\mathbf{f}}(\mathbf{x}_0) = J_{\mathbf{g}}(\mathbf{f}(\mathbf{x}_0))\,J_{\mathbf{f}}(\mathbf{x}_0)$.
+
+% ====================================================================
+\section{Calcolo integrale in più variabili (15 ore)}
+% ====================================================================
+
+\subsection{Integrali doppi}
+\begin{itemize}[noitemsep]
+    \item \textbf{Dominio $y$-semplice}: $D = \{a \le x \le b,\ g_1(x) \le y \le g_2(x)\}$:
+    \[
+    \iint_D f(x,y)\dd x\dd y = \int_a^b \left(\int_{g_1(x)}^{g_2(x)} f(x,y)\dd y\right)\dd x.
+    \]
+    \item \textbf{Dominio $x$-semplice}: $D = \{c \le y \le d,\ h_1(y) \le x \le h_2(y)\}$ (integrazione prima in $x$, poi in $y$).
+    \item \textbf{Area}: $\Area(D) = \iint_D 1\dd x\dd y$.
+    \item \textbf{Teorema della media}: se $D$ è compatto e connesso e $f \in C(D)$, esiste $P_0 \in D$ tale che $\iint_D f\dd x\dd y = f(P_0)\Area(D)$.
+    \item \textbf{Cambio di variabili} $(x,y) = \Phi(u,v)$: $\dd x\dd y = |\det J_\Phi(u,v)|\dd u\dd v$. In \textbf{polari}: $\dd x\dd y = r\dd r\dd\theta$.
+\end{itemize}
+
+\subsection{Integrali tripli e cambiamenti di variabili in $\R^3$}
+Il volume di $E \subset \R^3$ è $\Vol(E) = \iiint_E 1\dd x\dd y\dd z$. Si può ridurre \textbf{per fili} (integrando prima in $z \in [g_1(x,y), g_2(x,y)]$ e poi sulla proiezione $D \subset \R^2$) oppure \textbf{per strati} (sezioni $E_z$ a $z$ fissato).
+
+\begin{teorema}[Coordinate cilindriche e sferiche]
+\begin{enumerate}[noitemsep]
+    \item \textbf{Cilindriche}: $x = r\cos\theta,\ y = r\sin\theta,\ z = z$ ($r\ge 0,\ \theta \in [0,2\pi)$), con elemento di volume:
+    \[
+    \dd x\dd y\dd z = r\dd z\dd r\dd\theta.
+    \]
+    \item \textbf{Sferiche}: $x = \rho\sin\phi\cos\theta,\ y = \rho\sin\phi\sin\theta,\ z = \rho\cos\phi$ ($\rho \ge 0,\ \phi \in [0,\pi],\ \theta \in [0,2\pi)$), con elemento di volume:
+    \[
+    \dd x\dd y\dd z = \rho^2\sin\phi\dd\rho\dd\phi\dd\theta.
+    \]
+\end{enumerate}
+\end{teorema}
+
+\paragraph{Solidi di rotazione.} Ruotando attorno all'asse $z$ il dominio $D = \{a \le z \le b,\ 0 \le f(z) \le x \le g(z)\}$, il volume è $V = \pi \int_a^b \big(g(z)^2 - f(z)^2\big)\dd z$. Per il \textbf{Teorema di Guldino}, $V = 2\pi\, d_G\,\Area(D)$, con $d_G$ distanza del baricentro dall'asse.
+
+% ====================================================================
+\section{Curve e superfici (15 ore)}
+% ====================================================================
+
+\subsection{Curve in $\R^2$ e $\R^3$}
+Una curva parametrizzata $\mathbf{r}: [a,b] \to \R^n$ ($n=2,3$) ha \textbf{sostegno} $\gamma = \mathbf{r}([a,b])$. Si dice \textbf{semplice} se è iniettiva (al più $\mathbf{r}(a)=\mathbf{r}(b)$ se chiusa), \textbf{di Jordan} se piana, semplice e chiusa, \textbf{regolare} se $\mathbf{r} \in C^1([a,b])$ e $\mathbf{r}'(t) \neq \mathbf{0}$.
+\begin{itemize}[noitemsep]
+    \item \textbf{Retta tangente} in $\mathbf{r}(t_0)$: $\mathbf{p}(s) = \mathbf{r}(t_0) + s\,\mathbf{r}'(t_0)$.
+    \item \textbf{Lunghezza} e \textbf{ascissa curvilinea}: $L(\gamma) = \int_a^b \|\mathbf{r}'(t)\|\dd t$, $\dd s = \|\mathbf{r}'(t)\|\dd t$.
+    \item \textbf{Integrale curvilineo di prima specie}:
+    \[
+    \int_\gamma f\dd s = \int_a^b f(\mathbf{r}(t))\,\|\mathbf{r}'(t)\|\dd t \qquad (\text{indipendente dall'orientamento}).
+    \]
+\end{itemize}
+
+\subsection{Superfici in $\R^3$}
+Una superficie parametrizzata $\boldsymbol{\sigma}: D \subseteq \R^2 \to \R^3$ è \textbf{regolare} se $\boldsymbol{\sigma} \in C^1(D)$ e il vettore normale $\mathbf{N}(u,v) = \boldsymbol{\sigma}_u \times \boldsymbol{\sigma}_v \neq \mathbf{0}$.
+\begin{itemize}[noitemsep]
+    \item \textbf{Piano tangente} in $P_0 = \boldsymbol{\sigma}(u_0,v_0)$: $\mathbf{N}(u_0,v_0) \cdot ((x,y,z) - P_0) = 0$.
+    \item \textbf{Forma cartesiana} $z = f(x,y)$: $\boldsymbol{\sigma}_x \times \boldsymbol{\sigma}_y = (-f_x, -f_y, 1)$, $\dd S = \sqrt{1 + f_x^2 + f_y^2}\dd x\dd y$.
+    \item \textbf{Orientamento}: scelta continua di $\mathbf{n} = \pm \frac{\boldsymbol{\sigma}_u \times \boldsymbol{\sigma}_v}{\|\boldsymbol{\sigma}_u \times \boldsymbol{\sigma}_v\|}$; sul bordo $\partial S$ l'orientamento indotto segue la \textbf{regola della mano destra} (la superficie resta a sinistra).
+    \item \textbf{Integrale superficiale di prima specie} e \textbf{area}:
+    \[
+    \iint_S f\dd S = \iint_D f(\boldsymbol{\sigma}(u,v))\,\|\boldsymbol{\sigma}_u \times \boldsymbol{\sigma}_v\|\dd u\dd v, \qquad \Area(S) = \iint_S 1\dd S.
+    \]
+    \item \textbf{Superficie di rotazione} di $x = g(z) \ge 0$ ($a \le z \le b$) attorno all'asse $z$: $\Area(S) = 2\pi \int_a^b g(z)\sqrt{1 + (g'(z))^2}\dd z$.
+\end{itemize}
+
+% ====================================================================
+\section{Campi vettoriali e forme differenziali (15 ore)}
+% ====================================================================
+
+\subsection{Operatori differenziali e classificazione}
+Per un campo $\mathbf{F} = (F_1, F_2, F_3)$ in $\R^3$ e una funzione scalare $f$:
+\[
+\diver\mathbf{F} = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z}, \qquad
+\curl\mathbf{F} = \left(\frac{\partial F_3}{\partial y}-\frac{\partial F_2}{\partial z},\ \frac{\partial F_1}{\partial z}-\frac{\partial F_3}{\partial x},\ \frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y}\right),
+\]
+\[
+\Delta f = \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2}.
+\]
+Un campo è \textbf{conservativo} se $\mathbf{F} = \nabla U$, \textbf{irrotazionale} se $\curl\mathbf{F} = \mathbf{0}$ (in $\R^2$: $(F_1)_y = (F_2)_x$), \textbf{solenoidale} se $\diver\mathbf{F} = 0$.
+
+\subsection{Integrali curvilinei di seconda specie e forme differenziali}
+Per una forma differenziale $\omega = F_1\dd x + F_2\dd y$ su $\gamma$ parametrizzata da $\mathbf{r}(t) = (x(t),y(t))$, $t \in [a,b]$:
+\[
+\int_\gamma \omega = \int_\gamma \mathbf{F}\cdot\dd\mathbf{r} = \int_a^b \Big(F_1(x(t),y(t))x'(t) + F_2(x(t),y(t))y'(t)\Big)\dd t.
+\]
+\begin{teorema}[Forme chiuse ed esatte --- Lemma di Poincaré]
+\begin{itemize}[noitemsep]
+    \item $\omega$ è \textbf{chiusa} se $\frac{\partial F_1}{\partial y} = \frac{\partial F_2}{\partial x}$; è \textbf{esatta} se esiste un potenziale $U$ tale che $U_x = F_1$ e $U_y = F_2$.
+    \item Esatta $\implies$ Chiusa. Se il dominio è \textbf{semplicemente connesso} (es.\ $\R^2$), vale anche: \textbf{Chiusa $\implies$ Esatta}.
+    \item Se $\omega = \dd U$ è esatta e $\gamma$ va da $A$ a $B$, allora $\int_\gamma \omega = U(B) - U(A)$ (indipendente dal percorso).
+\end{itemize}
+\end{teorema}
+
+\subsection{Flusso e i tre teoremi fondamentali}
+Il \textbf{flusso} (integrale superficiale di seconda specie) di $\mathbf{F}$ attraverso $S$ con normale $\mathbf{n}$ è $\iint_S \mathbf{F}\cdot\dd\mathbf{S} = \iint_S \mathbf{F}\cdot\mathbf{n}\dd S$.
+
+\begin{teorema}[Gauss-Green, Stokes e Divergenza]
+\begin{enumerate}[noitemsep]
+    \item \textbf{Teorema di Gauss-Green} ($C = \partial D$ orientato positivamente in $\R^2$):
+    \[
+    \oint_C P\dd x + Q\dd y = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\dd x\dd y.
+    \]
+    \item \textbf{Teorema di Stokes} ($S$ superficie orientata in $\R^3$, $C = \partial S$ orientato con la regola della mano destra):
+    \[
+    \iint_S \curl\mathbf{F} \cdot \dd\mathbf{S} = \oint_C \mathbf{F}\cdot\dd\mathbf{r}.
+    \]
+    \item \textbf{Teorema della divergenza (Gauss)} ($E \subset \R^3$ solido con frontiera chiusa $\partial E$ orientata con normale uscente):
+    \[
+    \iint_{\partial E} \mathbf{F}\cdot\dd\mathbf{S} = \iiint_E \diver\mathbf{F}\dd x\dd y\dd z.
+    \]
+\end{enumerate}
+\end{teorema}
+
+\end{document}

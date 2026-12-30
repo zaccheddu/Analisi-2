@@ -1,0 +1,108 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[most]{tcolorbox}
+
+\definecolor{primary}{RGB}{24, 68, 128}
+\definecolor{boxbg}{RGB}{243, 247, 252}
+
+\newtcolorbox{sez}[1]{
+    colback=boxbg,
+    colframe=primary,
+    fonttitle=\bfseries\small,
+    title={#1},
+    boxrule=0.6pt,
+    arc=2pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\curl}{curl}
+
+\pagestyle{empty}
+
+\begin{document}
+\begin{center}
+    {\Large\bfseries\textcolor{primary}{Formulario Rapido --- Analisi Matematica 2}}\\[2pt]
+    {\small Università degli Studi di Cagliari --- Prof.ssa Fatma Gamze Düzgün}
+\end{center}
+\vspace{0.2cm}
+
+\begin{sez}{1. Serie numeriche e serie di potenze}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{3.6cm}p{6.5cm}p{6.5cm}@{}}
+\toprule
+\textbf{Criterio / Serie} & \textbf{Formula / Ipotesi} & \textbf{Conclusione} \\
+\midrule
+Condizione necessaria & $\lim_{n\to\infty} a_n \neq 0$ & Non converge (se $a_n\ge 0$: diverge a $+\infty$) \\
+Geometrica & $\sum_{n=0}^\infty q^n$ & Converge a $\frac{1}{1-q}$ se $|q|<1$ \\
+p-serie (armonica gen.) & $\sum_{n=1}^\infty \frac{1}{n^p}$ & Converge $\iff p > 1$ \\
+Rapporto / Radice & $L = \lim\left|\frac{a_{n+1}}{a_n}\right|$ oppure $\lim\sqrt[n]{|a_n|}$ & $L<1$ conv., $L>1$ div., $L=1$ inconcludente \\
+Leibniz & $\sum (-1)^n u_n$: $u_n\ge 0$, decrescente, $u_n\to 0$ & Converge \\
+Serie di potenze & $\sum a_n(x-x_0)^n$, $R = 1/L$ & Conv.\ ass.\ in $(x_0-R, x_0+R)$ + \textbf{verifica estremi!} \\
+\bottomrule
+\end{tabular}
+\end{sez}
+
+\begin{sez}{2. Limiti, continuità, derivate e piano tangente}
+\begin{itemize}
+    \item \textbf{Non esistenza limite in $(0,0)$}: testa rette $y=mx$ e parabole $y=mx^2$; se il limite dipende da $m$, non esiste.
+    \item \textbf{Catena}: $C^1 \implies \text{Differenziabile} \implies \text{Continua}$ \quad ($\text{non continua} \implies \text{non differenziabile}$).
+    \item \textbf{Derivate parziali (definizione)}:
+    $f_x(0,0) = \lim_{h\to 0} \frac{f(h,0)-f(0,0)}{h}$, \quad $f_y(0,0) = \lim_{h\to 0} \frac{f(0,h)-f(0,0)}{h}$.
+    \item \textbf{Derivata direzionale} ($\|\mathbf{v}\|=1$):
+    $D_{\mathbf{v}} f(0,0) = \lim_{h\to 0} \frac{f(hv_1, hv_2) - f(0,0)}{h}$ (se $f$ è diff.: $\nabla f \cdot \mathbf{v}$).
+    \item \textbf{Piano tangente} a $z = f(x,y)$ in $P_0 = (x_0,y_0)$:
+    \[
+    z = f(x_0,y_0) + f_x(x_0,y_0)(x-x_0) + f_y(x_0,y_0)(y-y_0).
+    \]
+\end{itemize}
+\end{sez}
+
+\begin{sez}{3. Ottimizzazione libera e vincolata}
+\begin{itemize}
+    \item \textbf{Estremi liberi}: risolvi $\nabla f(x,y) = (0,0)$, poi calcola $D = \det H_f = f_{xx}f_{yy} - f_{xy}^2$:
+    \[
+    D > 0,\ f_{xx} > 0 \Rightarrow \text{minimo rel.} \qquad
+    D > 0,\ f_{xx} < 0 \Rightarrow \text{massimo rel.} \qquad
+    D < 0 \Rightarrow \text{sella.}
+    \]
+    \item \textbf{Moltiplicatori di Lagrange} su vincolo $g(x,y) = 0$:
+    $\begin{cases} \nabla f(x,y) = \lambda \nabla g(x,y) \\ g(x,y) = 0. \end{cases}$
+    Su vincolo compatto, valuta $f$ nei punti trovati per massimo/minimo globali (Weierstrass).
+\end{itemize}
+\end{sez}
+
+\begin{sez}{4. Cambiamenti di variabili negli integrali multipli}
+\begin{itemize}
+    \item \textbf{Polari (2D)}: $x = r\cos\theta,\ y = r\sin\theta$, \quad $\dd x\dd y = r\dd r\dd\theta$.
+    \item \textbf{Cilindriche (3D)}: $x = r\cos\theta,\ y = r\sin\theta,\ z = z$, \quad $\dd x\dd y\dd z = r\dd z\dd r\dd\theta$.
+    \item \textbf{Sferiche (3D)}: $x = \rho\sin\phi\cos\theta,\ y = \rho\sin\phi\sin\theta,\ z = \rho\cos\phi$, \quad $\dd x\dd y\dd z = \rho^2\sin\phi\dd\rho\dd\phi\dd\theta$.
+\end{itemize}
+\end{sez}
+
+\begin{sez}{5. Curve, superfici, forme differenziali e teoremi vettoriali}
+\begin{itemize}
+    \item \textbf{Integrale curvilineo 1ª specie}: $\int_\gamma f\dd s = \int_a^b f(\mathbf{r}(t))\,\|\mathbf{r}'(t)\|\dd t$.
+    \item \textbf{Integrale curvilineo 2ª specie}: $\int_\gamma P\dd x + Q\dd y = \int_a^b \big(P(\mathbf{r}(t))x'(t) + Q(\mathbf{r}(t))y'(t)\big)\dd t$.
+    \item \textbf{Forma esatta}: $P_y = Q_x$ su dominio semplicemente connesso $\implies \exists U : U_x=P,\ U_y=Q$, e $\int_\gamma \omega = U(B) - U(A)$.
+    \item \textbf{Teorema di Green} ($C = \partial D$ antiorario):
+    $\displaystyle\oint_C P\dd x + Q\dd y = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\dd x\dd y$.
+    \item \textbf{Teorema di Stokes} ($C = \partial S$ mano destra):
+    $\displaystyle\iint_S \curl\mathbf{F}\cdot\dd\mathbf{S} = \oint_C \mathbf{F}\cdot\dd\mathbf{r}$.
+    \item \textbf{Teorema della divergenza} ($\partial E$ normale uscente):
+    $\displaystyle\iint_{\partial E} \mathbf{F}\cdot\dd\mathbf{S} = \iiint_E \diver\mathbf{F}\dd x\dd y\dd z$.
+\end{itemize}
+\end{sez}
+
+\end{document}
